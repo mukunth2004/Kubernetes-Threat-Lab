@@ -2,7 +2,7 @@
 
 - [x] Stage 0: Docker basics (Docker running, images and containers understood)
 - [x] Stage 1a: kind cluster (1 control plane, 2 workers) with Calico CNI
-- [ ] Stage 1b: first pods running in the cluster
+- [x] Stage 1b: first pods running in the cluster
 - [ ] Stage 2: app in a `shop` namespace (Postgres StatefulSet, rolling update, rollback)
 - [ ] Stage 3: Services, Ingress, Secrets, probes, requests and limits
 - [ ] Stage 4: attack baseline (attack.sh against the weak setup)
