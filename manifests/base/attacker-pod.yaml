@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: attacker
+  namespace: attacker
+spec:
+  containers:
+    - name: attacker
+      image: curlimages/curl
+      command: ["sleep", "86400"]
