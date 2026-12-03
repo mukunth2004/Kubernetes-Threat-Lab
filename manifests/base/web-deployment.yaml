@@ -15,7 +15,10 @@ spec:
     spec:
       containers:
         - name: web
-          image: shop-api:0.1
+          image: shop-api:0.2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: db-credentials
