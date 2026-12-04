@@ -8,3 +8,5 @@ spec:
     - name: attacker
       image: curlimages/curl
       command: ["sleep", "86400"]
+      securityContext:
+        runAsUser: 0
