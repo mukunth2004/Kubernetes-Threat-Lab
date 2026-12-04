@@ -14,7 +14,7 @@ echo ""
 echo "Attack 1: Direct DB access from attacker pod"
 echo "  Trying to connect to db.shop:5432 ..."
 kubectl exec -n attacker attacker -- sh -c \
-  'echo "quit" | curl -s --max-time 3 telnet://db.shop:5432 2>&1; test $? -ne 7'
+  'echo "quit" | curl -s --max-time 3 telnet://db.shop:5432 >/dev/null 2>&1; RC=$?; test $RC -ne 7 && test $RC -ne 28'
 score $?
 
 echo ""
