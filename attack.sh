@@ -3,12 +3,10 @@ set -uo pipefail
 
 PASS=0
 FAIL=0
-score() { if [ "$1" -eq 0 ]; then echo "  ✅ PASS"; ((PASS++)); else echo "  ❌ FAIL"; ((FAIL++)); fi }
+score() { if [ "$1" -eq 0 ]; then echo "   PASS"; ((PASS++)); else echo "   FAIL"; ((FAIL++)); fi }
 
-echo "=============================="
-echo " K8s Security Lab — Attack Run"
-echo "=============================="
-echo ""
+
+echo "Attack Run"
 
 # Check if attacker pod exists
 ATTACKER_EXISTS=$(kubectl get pod -n attacker attacker --no-headers 2>/dev/null | grep -c Running)
@@ -81,9 +79,7 @@ else
 fi
 
 echo ""
-echo "=============================="
 echo " Results: $PASS passed, $FAIL failed"
-echo "=============================="
 echo ""
 if [ "$FAIL" -eq 0 ]; then
   echo "All attacks succeeded — cluster is INSECURE (expected before hardening)"
