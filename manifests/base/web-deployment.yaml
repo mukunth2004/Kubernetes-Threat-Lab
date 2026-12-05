@@ -13,6 +13,10 @@ spec:
       labels:
         app: web
     spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: web
           image: shop-api:0.2
@@ -22,3 +26,7 @@ spec:
           envFrom:
             - secretRef:
                 name: db-credentials
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
