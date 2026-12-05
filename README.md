@@ -108,10 +108,6 @@ kubectl port-forward svc/monitoring-grafana -n monitoring 3000:80
 
 ## Screenshots
 
-### Attack baseline — before hardening
-
-![4/4 attacks succeed](screenshots/attack-baseline.png)
-
 ### After hardening
 
 ![0/4 attacks blocked](screenshots/attack-hardened.png)
