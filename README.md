@@ -6,31 +6,9 @@ The goal: demonstrate the full lifecycle of securing a Kubernetes workload — f
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     kind cluster (3 nodes)                   │
-│                                                             │
-│  ┌─────────────── shop namespace ───────────────┐           │
-│  │                                               │           │
-│  │   ┌─────────┐    ClusterIP    ┌───────────┐  │           │
-│  │   │  web x2 │◄───────────────►│  db (PG)  │  │           │
-│  │   │  :8000  │    Service      │  :5432    │  │           │
-│  │   └─────────┘                 └───────────┘  │           │
-│  │        ▲                           ▲         │           │
-│  │        │ NetworkPolicy: allow      │ NetworkPolicy:      │
-│  │        │ ingress on 8000           │ allow only from web │
-│  │        │                           │ on 5432             │
-│  │   deny-all (default)                          │           │
-│  └───────────────────────────────────────────────┘           │
-│                                                             │
-│  ┌─── attacker namespace ───┐  ┌─── monitoring namespace ──┐│
-│  │  Pod Security: restricted │  │  Prometheus + Grafana     ││
-│  │  (root pods rejected)     │  │  (kube-prometheus-stack)  ││
-│  └───────────────────────────┘  └───────────────────────────┘│
-└─────────────────────────────────────────────────────────────┘
+![Cluster layout — one attacker pod reaches four targets; each fix closes one path](screenshots/architecture.png)
 
 CI: GitHub Actions → docker build → Trivy scan (fail on CRITICAL)
-```
 
 ## What's inside
 
@@ -129,6 +107,10 @@ kubectl port-forward svc/monitoring-grafana -n monitoring 3000:80
 ```
 
 ## Screenshots
+
+### Attack baseline — before hardening
+
+![4/4 attacks succeed](screenshots/attack-baseline.png)
 
 ### After hardening
 
