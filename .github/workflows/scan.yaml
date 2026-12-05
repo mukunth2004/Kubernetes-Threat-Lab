@@ -18,7 +18,7 @@ jobs:
         run: docker build -t shop-api:ci ./app
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           image-ref: "shop-api:ci"
           format: "table"
